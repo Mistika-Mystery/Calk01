@@ -1,0 +1,42 @@
+﻿<Window x:Class="Calk01.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Calk01"
+        mc:Ignorable="d"
+       Title="Simple Calculator" Height="220" Width="360" ResizeMode="NoResize" Icon="/Img/6492644.png">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">Число 1:</TextBlock>
+        <TextBox x:Name="TxtNumber1" Grid.Row="0" Grid.Column="1" MinWidth="180" VerticalAlignment="Center" />
+        <TextBlock x:Name="LblErr1" Grid.Row="0" Grid.Column="2" Foreground="Red" VerticalAlignment="Center" Margin="8,0,0,0"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,8,0">Число 2:</TextBlock>
+        <TextBox x:Name="TxtNumber2" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock x:Name="LblErr2" Grid.Row="1" Grid.Column="2" Foreground="Red" VerticalAlignment="Center" Margin="8,8,0,0"/>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+            <Button x:Name="BtnAdd" Content="Сложить" Width="100" Margin="4" Click="BtnAdd_Click"/>
+            <Button x:Name="BtnSubtract" Content="Вычесть" Width="100" Margin="4" Click="BtnSubtract_Click"/>
+            <Button x:Name="BtnClear" Content="Очистить" Width="80" Margin="4" Click="BtnClear_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,12,0,0">
+            <TextBlock Text="Результат:" FontWeight="Bold"/>
+            <TextBox x:Name="TxtResult" IsReadOnly="True" Height="30" FontSize="16"/>
+            <TextBlock x:Name="LblStatus" Foreground="DarkRed" Margin="0,6,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
